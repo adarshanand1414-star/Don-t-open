@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Story ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff4e7a,#ff9a9e);
+  font-family:system-ui, sans-serif;
+  color:white;
+  overflow:hidden;
+}
+.card{
+  width:340px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  padding:18px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+  position:relative;
+}
+img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:16px;
+  border:2px solid white;
+}
+#text{
+  margin-top:14px;
+  font-size:16px;
+  line-height:1.4;
+  min-height:70px;
+}
+.hint{
+  margin-top:6px;
+  font-size:13px;
+  opacity:.8;
+}
+.buttons{
+  margin-top:15px;
+  display:none;
+}
+button{
+  padding:8px 18px;
+  border:none;
+  border-radius:20px;
+  font-size:14px;
+  cursor:pointer;
+  margin:5px;
+}
+.yes{
+  background:#00ff88;
+  color:black;
+}
+.no{
+  background:#ff004c;
+  color:white;
+  position:absolute;
+}
+#voiceBtn{
+  display:none;
+  margin-top:15px;
+  background:white;
+  color:#ff4e7a;
+}
+
+/* Stylish Love Text */
+.loveText{
+  font-size:26px;
+  font-weight:bold;
+  margin-top:20px;
+  display:none;
+  animation:heartbeat 1s infinite;
+  text-shadow:0 0 10px #fff, 0 0 20px #ff0066, 0 0 40px #ff0066;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  25%{transform:scale(1.1);}
+  40%{transform:scale(1);}
+  60%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="next()">
+  <img id="img" src="chat.jpg">
+  <div id="text">From where it all started ❤️</div>
+  <div class="hint">Tap anywhere 💕</div>
+
+  <div class="buttons" id="proposal">
+    <button class="yes" onclick="yesClicked(event)">Yes 💖</button>
+    <button class="no" id="noBtn">No 😒</button>
+  </div>
+
+  <button id="voiceBtn" onclick="playVoice(event)">Play My Heart 🎵</button>
+
+  <div class="loveText" id="finalLove">
+    I LOVE YOU VANUU ❤️<br>
+    Forever & Always 🥹✨
+  </div>
+</div>
+
+<audio id="voice" src="voice.mp3"></audio>
+
+<script>
+let images = ["chat.jpg","photo1.jpg","photo2.jpg","photo3.jpg"];
+let lines = [
+  "From where it all started ❤️",
+  "It started with a small conversation, but somehow you became the reason behind my smiles.",
+  "If I had to choose one person every day, it would always be you.",
+  "Will you be my Valentine, Vanuu? 💕"
+];
+
+let i = 0;
+
+function next(){
+  if(i < images.length - 1){
+    i++;
+    document.getElementById("img").src = images[i];
+    document.getElementById("text").innerHTML = lines[i];
+
+    if(i === images.length - 1){
+      document.querySelector(".hint").style.display="none";
+      document.getElementById("proposal").style.display="block";
+    }
+  }
+}
+
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function(){
+  let x = Math.random() * 250;
+  let y = Math.random() * 200;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function yesClicked(e){
+  e.stopPropagation();
+  document.getElementById("proposal").style.display="none";
+  document.getElementById("voiceBtn").style.display="inline-block";
+  document.getElementById("text").innerHTML = "You just made me the happiest person alive 😭💖";
+}
+
+function playVoice(e){
+  e.stopPropagation();
+  let audio = document.getElementById("voice");
+  audio.currentTime = 0;
+  audio.play();
+
+  document.getElementById("voiceBtn").style.display="none";
+  document.getElementById("img").style.display="none";
+  document.getElementById("text").style.display="none";
+  document.getElementById("finalLove").style.display="block";
+}
+</script>
+
+</body>
+</html>
